@@ -165,6 +165,16 @@
     <div id="after" class="after hidden"></div>
   </section>
 
+  <section class="card" id="botcard">
+    <h2 id="bot-title" style="font-size:13.5px;margin:0 0 8px"></h2>
+    <p id="bot-body" style="font-size:12.5px;color:var(--dim);line-height:1.7;margin:0 0 10px"></p>
+    <div class="after" style="margin:0">
+      <button class="hi" type="button" id="bot-bat">⬇ SGHIR-BOT.bat</button>
+      <button type="button" id="bot-py">⬇ sghir_bot.py</button>
+      <button type="button" id="bot-read">📄 اقراني</button>
+    </div>
+  </section>
+
   <details class="card limits">
     <summary id="limits-t"></summary>
     <div id="limits-b"></div>
@@ -205,6 +215,8 @@ var I18N = {
     clean: "بلا علامة",
     bigFile: "الفيديو كبير بزاف ({s}). غادي نفتحه ليك مباشرة باش تحمّلو من المتصفح.",
     shareNo: "المشاركة ما متوفرةش فهاد المتصفح. استعمل زر التحميل.",
+    botTitle: "بوت للبيسي (ويندوز): ليستة كاملة ديال الفيديوهات",
+    botBody: "عندك بيسي؟ حمّل هاد البوت: كتعطيه لينك صفحة (تيك توك، إنستغرام، فيسبوك، يوتيوب، ولا أي موقع) و كيجيب ليك الليستة بالعناوين، كتختار اللي بغيت، و كيحمّلهم فمجلد. حمّل الملفين، حطهم فمجلد واحد، و ضغط مرتين على SGHIR-BOT.bat.",
     limitsTitle: "شنو كيخدم و شنو لا",
     limitsBody: "<b>TikTok:</b> كيخدم، وكتلقى أكثر من جودة (HD إلى كانت متوفرة).<br><b>Instagram:</b> غير الفيديوهات و التصاور العمومية، وجودة وحدة (اللي كتعطيها إنستغرام).<br><b>Facebook:</b> الفيديوهات العمومية، غالباً HD و SD.<br><b>ما كيخدمش:</b> الحسابات الخاصة، الستوريز، الفيديوهات اللي كتحتاج تسجيل الدخول، و البث المباشر.<br><b>الصور:</b> على iPhone، من بعد التحميل كتقدر تحفظ الفيديو فـ الصور بضغطة على «حفظ فـ الصور».<br><b>الخصوصية:</b> الليان كيتصيفط لخدمة استخراج مجانية (tikwm و irengcloud). ما كنسجلوش شي حاجة عليك.",
     foot: "SGHIR SAVE — صفحة مجانية بلا حساب. ماشي تابعة لـ TikTok ولا Meta.<br>حمّل غير المحتوى اللي عندك الحق فيه."
@@ -235,6 +247,8 @@ var I18N = {
     clean: "sans filigrane",
     bigFile: "Fichier très lourd ({s}). On l'ouvre directement pour le télécharger.",
     shareNo: "Partage non disponible dans ce navigateur. Utilise le bouton télécharger.",
+    botTitle: "Bot pour PC (Windows) : la liste complète des vidéos",
+    botBody: "Sur un PC : ce bot prend le lien d'une page (TikTok, Instagram, Facebook, YouTube, n'importe quel site), affiche tous ses vidéos avec les titres, tu choisis, il télécharge. Télécharge les deux fichiers, mets-les dans un dossier et double-clique sur SGHIR-BOT.bat.",
     limitsTitle: "Ce qui marche et ce qui ne marche pas",
     limitsBody: "<b>TikTok :</b> fonctionne, plusieurs qualités quand elles existent (HD).<br><b>Instagram :</b> vidéos et photos publiques, une seule qualité (celle d'Instagram).<br><b>Facebook :</b> vidéos publiques, souvent HD et SD.<br><b>Ne marche pas :</b> comptes privés, stories, contenus derrière une connexion, lives.<br><b>iPhone :</b> après le téléchargement, touche « Enregistrer dans Photos ».<br><b>Confidentialité :</b> le lien est envoyé à un service d'extraction gratuit (tikwm et irengcloud). Rien n'est conservé sur cette page.",
     foot: "SGHIR SAVE — page gratuite, sans compte. Non affiliée à TikTok ni Meta.<br>Télécharge seulement ce que tu as le droit de télécharger."
@@ -265,6 +279,8 @@ var I18N = {
     clean: "no watermark",
     bigFile: "Large file ({s}). Opening it directly so the browser can download it.",
     shareNo: "Sharing is not available in this browser. Use the download button.",
+    botTitle: "PC bot (Windows): the full list of videos on a page",
+    botBody: "On a PC: give this bot a page link (TikTok, Instagram, Facebook, YouTube, any site), it lists every video with its title, you pick, it downloads. Get both files, put them in one folder and double-click SGHIR-BOT.bat.",
     limitsTitle: "What works and what doesn't",
     limitsBody: "<b>TikTok:</b> works, several qualities when available (HD).<br><b>Instagram:</b> public videos and photos, one quality only (the one Instagram serves).<br><b>Facebook:</b> public videos, usually HD and SD.<br><b>Doesn't work:</b> private accounts, stories, anything behind a login, live streams.<br><b>iPhone:</b> after the download, tap \"Save to Photos\".<br><b>Privacy:</b> the link is sent to a free extraction service (tikwm and irengcloud). Nothing is stored on this page.",
     foot: "SGHIR SAVE — free page, no account. Not affiliated with TikTok or Meta.<br>Download only what you have the right to download."
@@ -287,6 +303,8 @@ function applyLang(l){
   document.getElementById("label-url").textContent = t("labelUrl");
   document.getElementById("url").placeholder = t("placeholder");
   document.getElementById("go").textContent = t("go");
+  document.getElementById("bot-title").textContent = t("botTitle");
+  document.getElementById("bot-body").textContent = t("botBody");
   document.getElementById("limits-t").textContent = t("limitsTitle");
   document.getElementById("limits-b").innerHTML = t("limitsBody");
   document.getElementById("foot").innerHTML = t("foot");
@@ -728,6 +746,11 @@ $("paste").addEventListener("click", async function(){
 Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function(b){
   b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
 });
+
+var BOT_BASE = "https://sghir-tv-config.github.io/sghir-save/";
+$("bot-bat").addEventListener("click", function(){ window.location.href = BOT_BASE + "SGHIR-BOT.bat"; });
+$("bot-py").addEventListener("click", function(){ window.location.href = BOT_BASE + "sghir_bot.py"; });
+$("bot-read").addEventListener("click", function(){ window.location.href = BOT_BASE + "README-AR.txt"; });
 
 applyLang(lang);
 })();
