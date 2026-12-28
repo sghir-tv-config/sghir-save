@@ -216,7 +216,7 @@ var I18N = {
     bigFile: "الفيديو كبير بزاف ({s}). غادي نفتحه ليك مباشرة باش تحمّلو من المتصفح.",
     shareNo: "المشاركة ما متوفرةش فهاد المتصفح. استعمل زر التحميل.",
     botTitle: "بوت للبيسي (ويندوز): ليستة كاملة ديال الفيديوهات",
-    botBody: "عندك بيسي؟ حمّل هاد البوت: كتعطيه لينك صفحة (تيك توك، إنستغرام، فيسبوك، يوتيوب، ولا أي موقع) و كيجيب ليك الليستة بالعناوين، كتختار اللي بغيت، و كيحمّلهم فمجلد. حمّل الملفين، حطهم فمجلد واحد، و ضغط مرتين على SGHIR-BOT.bat.",
+    botBody: "نسخة 2 (مصلّحة). عندك بيسي؟ حمّل هاد البوت: كتعطيه لينك صفحة (تيك توك، إنستغرام، فيسبوك، يوتيوب، ولا أي موقع) و كيجيب ليك الليستة بالعناوين، كتختار اللي بغيت، و كيحمّلهم فمجلد. حمّل الملفين، حطهم فمجلد واحد، و ضغط مرتين على SGHIR-BOT.bat.",
     limitsTitle: "شنو كيخدم و شنو لا",
     limitsBody: "<b>TikTok:</b> كيخدم، وكتلقى أكثر من جودة (HD إلى كانت متوفرة).<br><b>Instagram:</b> غير الفيديوهات و التصاور العمومية، وجودة وحدة (اللي كتعطيها إنستغرام).<br><b>Facebook:</b> الفيديوهات العمومية، غالباً HD و SD.<br><b>ما كيخدمش:</b> الحسابات الخاصة، الستوريز، الفيديوهات اللي كتحتاج تسجيل الدخول، و البث المباشر.<br><b>الصور:</b> على iPhone، من بعد التحميل كتقدر تحفظ الفيديو فـ الصور بضغطة على «حفظ فـ الصور».<br><b>الخصوصية:</b> الليان كيتصيفط لخدمة استخراج مجانية (tikwm و irengcloud). ما كنسجلوش شي حاجة عليك.",
     foot: "SGHIR SAVE — صفحة مجانية بلا حساب. ماشي تابعة لـ TikTok ولا Meta.<br>حمّل غير المحتوى اللي عندك الحق فيه."
@@ -748,9 +748,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".langs button"), functio
 });
 
 var BOT_BASE = "https://sghir-tv-config.github.io/sghir-save/";
-$("bot-bat").addEventListener("click", function(){ window.location.href = BOT_BASE + "SGHIR-BOT.bat"; });
-$("bot-py").addEventListener("click", function(){ window.location.href = BOT_BASE + "sghir_bot.py"; });
-$("bot-read").addEventListener("click", function(){ window.location.href = BOT_BASE + "README-AR.txt"; });
+$("bot-bat").addEventListener("click", function(){ window.location.href = BOT_BASE + "SGHIR-BOT.bat?v=2"; });
+$("bot-py").addEventListener("click", function(){ window.location.href = BOT_BASE + "sghir_bot.py?v=2"; });
+$("bot-read").addEventListener("click", function(){ window.location.href = BOT_BASE + "README-AR.txt?v=2"; });
 
 applyLang(lang);
 })();

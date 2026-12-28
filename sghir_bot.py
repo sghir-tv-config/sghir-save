@@ -32,14 +32,90 @@ JOBS_LOCK = threading.Lock()
 
 
 # ---------------------------------------------------------------- yt-dlp glue
-def ytdlp_cmd():
-    """Prefer the installed module, fall back to the yt-dlp executable."""
+class BotError(Exception):
+    """An error we can show to the user as-is."""
+
+
+YTDLP_CMD = None
+FFMPEG_OK = None
+
+
+def _run_ok(cmd, timeout=25):
     try:
-        subprocess.run([sys.executable, "-m", "yt_dlp", "--version"],
-                       capture_output=True, timeout=20, check=True)
-        return [sys.executable, "-m", "yt_dlp"]
+        r = subprocess.run(cmd, capture_output=True, timeout=timeout)
+        return r.returncode == 0
     except Exception:
-        return ["yt-dlp"]
+        return False
+
+
+def install_ytdlp():
+    """Try hard to get yt-dlp available for THIS python, without needing PATH."""
+    tries = [
+        [sys.executable, "-m", "ensurepip", "--upgrade"],
+        [sys.executable, "-m", "pip", "install", "--upgrade", "--disable-pip-version-check", "yt-dlp"],
+        [sys.executable, "-m", "pip", "install", "--upgrade", "--user", "--disable-pip-version-check", "yt-dlp"],
+    ]
+    for cmd in tries:
+        print("  ... " + " ".join(cmd[-3:]))
+        try:
+            subprocess.run(cmd, timeout=600)
+        except Exception as exc:
+            print("      " + str(exc)[:120])
+        if _run_ok([sys.executable, "-m", "yt_dlp", "--version"]):
+            return True
+    return False
+
+
+def ytdlp_cmd():
+    """Return the command that runs yt-dlp. Never returns a command that cannot run."""
+    global YTDLP_CMD
+    if YTDLP_CMD:
+        return YTDLP_CMD
+    if _run_ok([sys.executable, "-m", "yt_dlp", "--version"]):
+        YTDLP_CMD = [sys.executable, "-m", "yt_dlp"]
+        return YTDLP_CMD
+    print("  yt-dlp is missing, installing it (one time, needs internet) ...")
+    if install_ytdlp():
+        YTDLP_CMD = [sys.executable, "-m", "yt_dlp"]
+        return YTDLP_CMD
+    for exe in ("yt-dlp", "yt-dlp.exe"):
+        if _run_ok([exe, "--version"]):
+            YTDLP_CMD = [exe]
+            return YTDLP_CMD
+    raise BotError(
+        "yt-dlp ما تسطّبش. تحقق من الإنترنت و عاود حل البوت. "
+        "إلا بقا نفس المشكل، سطّب Python من python.org و عيّر على Add python.exe to PATH."
+    )
+
+
+def has_ffmpeg():
+    global FFMPEG_OK
+    if FFMPEG_OK is None:
+        FFMPEG_OK = _run_ok(["ffmpeg", "-version"], timeout=15)
+        if not FFMPEG_OK:
+            here = os.path.dirname(os.path.abspath(__file__))
+            for name in ("ffmpeg.exe", "ffmpeg"):
+                if os.path.exists(os.path.join(here, name)):
+                    os.environ["PATH"] = here + os.pathsep + os.environ.get("PATH", "")
+                    FFMPEG_OK = _run_ok(["ffmpeg", "-version"], timeout=15)
+                    break
+    return FFMPEG_OK
+
+
+def format_args():
+    """Use the best merged file when ffmpeg exists, else a single ready file."""
+    if has_ffmpeg():
+        return ["-f", "bv*+ba/b", "--merge-output-format", "mp4"]
+    return ["-f", "b[ext=mp4]/b"]
+
+
+def run_ytdlp(cmd, timeout):
+    try:
+        return subprocess.run(cmd, capture_output=True, timeout=timeout)
+    except FileNotFoundError:
+        raise BotError("ما لقيتش البرنامج اللي كيحمّل (yt-dlp). عاود حل البوت باش يتسطّب.")
+    except subprocess.TimeoutExpired:
+        raise BotError("الصفحة بطيئة بزاع، عاود جرّب.")
 
 
 def base_args():
@@ -58,7 +134,7 @@ def list_page(url, limit, cookies=False):
         "--playlist-end", str(limit),
         "-J", url,
     ]
-    proc = subprocess.run(cmd, capture_output=True, timeout=180)
+    proc = run_ytdlp(cmd, 180)
     out = proc.stdout.decode("utf-8", "replace").strip()
     err = proc.stderr.decode("utf-8", "replace").strip()
     if not out:
@@ -119,15 +195,14 @@ def download_job(job_id, items, cookies=False):
         job["index"] = i
         job["current"] = it.get("title", "")
         target = it.get("url") or it.get("id")
-        cmd = ytdlp_cmd() + base_args() + cookie_args(cookies) + [
+        cmd = (ytdlp_cmd() + base_args() + cookie_args(cookies) + format_args() + [
             "-o", os.path.join(DOWNLOAD_DIR, "%(title).120B [%(id)s].%(ext)s"),
-            "-f", "bv*+ba/b", "--merge-output-format", "mp4",
             "--no-part", "--newline", "--no-progress",
             target,
-        ]
+        ])
         job["log"].append({"title": it.get("title", ""), "state": "running", "error": ""})
         try:
-            proc = subprocess.run(cmd, capture_output=True, timeout=3600)
+            proc = run_ytdlp(cmd, 3600)
             if proc.returncode == 0:
                 job["log"][-1]["state"] = "done"
                 job["ok"] += 1
@@ -177,7 +252,13 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             return self._send(200, PAGE.encode("utf-8"), "text/html; charset=utf-8")
         if path == "/api/health":
-            return self._json({"ok": True, "dir": DOWNLOAD_DIR, "ytdlp": ytdlp_cmd()})
+            info = {"ok": True, "dir": DOWNLOAD_DIR, "ffmpeg": has_ffmpeg(), "ready": True, "error": ""}
+            try:
+                info["ytdlp"] = ytdlp_cmd()
+            except BotError as exc:
+                info["ready"] = False
+                info["error"] = str(exc)
+            return self._json(info)
         if path.startswith("/api/job/"):
             jid = path.rsplit("/", 1)[-1]
             job = JOBS.get(jid)
@@ -207,6 +288,8 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 items = list_page(url, limit, bool(body.get("cookies")))
                 return self._json({"items": items, "count": len(items)})
+            except BotError as exc:
+                return self._json({"error": str(exc)}, 500)
             except subprocess.TimeoutExpired:
                 return self._json({"error": "الصفحة بطيئة بزاف، عاود جرّب."}, 504)
             except Exception as exc:
@@ -397,7 +480,9 @@ $("paste").onclick = async () => {
   catch(e){ $("url").focus(); }
 };
 $("open").onclick = () => fetch("/api/open");
-fetch("/api/health").then(r => r.json()).then(j => { if(j.dir) document.title = "SGHIR BOT"; });
+fetch("/api/health").then(r => r.json()).then(j => {
+  if(!j.ready){ say(j.error || "yt-dlp ما تسطّبش.", "err"); }
+});
 </script>
 </body>
 </html>
@@ -406,6 +491,16 @@ fetch("/api/health").then(r => r.json()).then(j => { if(j.dir) document.title = 
 
 def main():
     os.makedirs(DOWNLOAD_DIR, exist_ok=True)
+    print("")
+    print("  SGHIR BOT - checking what is installed ...")
+    try:
+        ytdlp_cmd()
+        print("  yt-dlp    : OK")
+    except BotError as exc:
+        print("  yt-dlp    : PROBLEM")
+        print("  " + str(exc))
+    print("  ffmpeg    : " + ("OK" if has_ffmpeg() else "not found (fine, downloads still work)"))
+    print("")
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     url = "http://%s:%d" % (HOST, PORT)
     print("SGHIR BOT  ->  %s" % url)
