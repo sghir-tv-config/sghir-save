@@ -27,13 +27,13 @@
     color:var(--txt);
     font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     min-height:100vh;
-    padding:calc(16px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
     -webkit-text-size-adjust:100%;
     overscroll-behavior-y:none;
   }
   .wrap{max-width:520px;margin:0 auto}
 
-  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 18px}
   .brand{display:flex;align-items:center;gap:11px;min-width:0}
   .logo{
     width:46px;height:46px;border-radius:14px;flex:0 0 auto;
@@ -51,20 +51,6 @@
     font-family:inherit;touch-action:manipulation
   }
   .langs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04140f}
-
-  .steps{display:flex;gap:6px;margin:0 0 12px;justify-content:space-between;overflow:hidden}
-  .step{
-    flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:6px;
-    background:rgba(17,22,31,.72);border:1px solid var(--line);border-radius:11px;
-    padding:8px 9px;font-size:10.5px;color:var(--dim);white-space:nowrap;
-    overflow:hidden;text-overflow:ellipsis
-  }
-  .step b{
-    flex:0 0 auto;width:16px;height:16px;border-radius:50%;
-    background:rgba(34,211,166,.14);color:var(--acc);
-    font-size:9.5px;font-weight:900;display:grid;place-items:center
-  }
-  .step i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
 
   .card{
     background:linear-gradient(180deg,#141b26 0%,#101620 100%);
@@ -115,7 +101,7 @@
   .status{
     display:flex;align-items:center;gap:10px;font-size:13px;padding:13px 15px;border-radius:14px;
     background:var(--card2);border:1px solid var(--line);margin-bottom:12px;color:var(--dim);
-    line-height:1.5
+    line-height:1.5;animation:fadeUp .25s ease both
   }
   .status.err{color:#ffd7d7;background:#2a1618;border-color:#4a2226}
   .status.ok{color:#c9ffe9;background:#0f2620;border-color:#1c463a}
@@ -124,47 +110,14 @@
     border:2px solid rgba(255,255,255,.18);border-top-color:var(--acc);animation:sp .8s linear infinite
   }
   @keyframes sp{to{transform:rotate(360deg)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  .result{display:block;animation:fadeUp .3s ease both}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .thumb-wrap{
-    position:relative;border-radius:16px;overflow:hidden;background:#000;
-    aspect-ratio:9/16;max-height:360px;max-width:250px;margin:0 auto 14px;
-    box-shadow:0 0 0 1px var(--line), 0 12px 30px rgba(0,0,0,.45)
-  }
-  .thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-  .play{
-    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;
-    background:rgba(0,0,0,.5);color:#fff;font-size:19px;backdrop-filter:blur(6px);
-    display:grid;place-items:center;padding-inline-start:3px
-  }
-  .result h2{font-size:14px;line-height:1.55;margin:0 0 7px;font-weight:700;word-break:break-word}
-  .meta{font-size:12px;color:var(--dim);margin-bottom:13px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-  .meta span{white-space:nowrap;unicode-bidi:plaintext}
-  .options{display:flex;flex-direction:column;gap:9px}
-  .opt{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:var(--card2);border:1px solid var(--line);border-radius:14px;
-    padding:14px;cursor:pointer;text-align:start;color:var(--txt);
-    font-family:inherit;font-size:13.5px;width:100%;min-height:56px;
-    touch-action:manipulation;transition:transform .12s, border-color .15s
-  }
-  .opt:active{transform:scale(.99);border-color:#33455c}
-  .opt .lbl{font-weight:800;font-size:14px}
-  .opt .sub{font-size:11px;color:var(--dim);margin-top:3px;unicode-bidi:plaintext}
-  .opt .dl{
-    font-size:12px;font-weight:800;color:#04140f;
-    background:linear-gradient(135deg,var(--acc),var(--acc2));
-    padding:9px 13px;border-radius:10px;flex:0 0 auto;white-space:nowrap
-  }
-  .opt.busy{opacity:.6;pointer-events:none}
+  .progress{display:flex;align-items:center;gap:10px;margin-bottom:12px;animation:fadeUp .25s ease both}
+  .pbar{flex:1;height:8px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .progress #bar{height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .18s;border-radius:999px}
+  .progress span{font-size:11.5px;font-weight:800;color:var(--dim);white-space:nowrap;unicode-bidi:plaintext;flex:0 0 auto}
 
-  .progress{margin-top:13px;position:relative;height:28px;background:var(--card2);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
-  .progress #bar{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .18s}
-  .progress span{position:absolute;inset:0;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#04140f;mix-blend-mode:screen}
-
-  .after{margin-top:11px;display:flex;gap:8px;flex-wrap:wrap}
+  .after{display:flex;gap:8px;flex-wrap:wrap;animation:fadeUp .25s ease both}
   .after button{
     flex:1;min-width:140px;background:var(--card2);border:1px solid var(--line);color:var(--txt);
     border-radius:13px;padding:13px;min-height:48px;font-size:13px;font-weight:700;
@@ -173,20 +126,13 @@
   .after button:active{transform:scale(.99)}
   .after button.hi{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04140f;border:0;box-shadow:0 8px 20px rgba(34,211,166,.22)}
 
-  details.limits summary{font-size:13px;color:var(--dim);font-weight:700;cursor:pointer;list-style:none}
-  details.limits summary::-webkit-details-marker{display:none}
-  details.limits summary::after{content:"\203A";float:left;color:var(--dim);font-size:16px;line-height:1}
-  details.limits div{font-size:12px;color:var(--dim);line-height:1.8;margin-top:11px}
-  details.limits b{color:var(--txt);font-weight:700}
-
-  footer{text-align:center;font-size:11px;color:#5d6b80;line-height:1.75;padding:8px 4px 0}
+  footer{text-align:center;font-size:11px;color:#5d6b80;line-height:1.75;padding:14px 4px 0}
   a{color:var(--acc2)}
   .hidden{display:none !important}
 
   @media (max-width:380px){
     h1{font-size:16.5px}
     .logo{width:42px;height:42px;border-radius:13px}
-    .step{font-size:10px;padding:7px 8px}
     .ghost{min-width:60px;padding:0 10px}
     .ghost span:last-child{display:none}
     .card{padding:14px}
@@ -210,12 +156,6 @@
     </div>
   </header>
 
-  <div class="steps">
-    <span class="step"><b>1</b><i id="step1"></i></span>
-    <span class="step"><b>2</b><i id="step2"></i></span>
-    <span class="step"><b>3</b><i id="step3"></i></span>
-  </div>
-
   <section class="card">
     <label for="url" id="label-url"></label>
     <div class="input-row">
@@ -231,32 +171,8 @@
   </section>
 
   <div id="status" class="status hidden"></div>
-
-  <section id="result" class="card result hidden">
-    <div class="thumb-wrap">
-      <img id="thumb" alt="">
-      <button id="play" class="play hidden" type="button">&#9654;</button>
-    </div>
-    <h2 id="title"></h2>
-    <div id="meta" class="meta"></div>
-    <div id="options" class="options"></div>
-    <div id="progress" class="progress hidden"><div id="bar"></div><span id="ptext"></span></div>
-    <div id="after" class="after hidden"></div>
-  </section>
-
-  <section class="card" id="botcard">
-    <h2 id="bot-title" style="font-size:13.5px;margin:0 0 8px"></h2>
-    <p id="bot-body" style="font-size:12.5px;color:var(--dim);line-height:1.75;margin:0 0 11px"></p>
-    <div class="after" style="margin:0">
-      <button class="hi" type="button" id="bot-zip">&#11015; تحميل SGHIR BOT (ZIP)</button>
-      <button type="button" id="bot-read">&#128196; اقراني</button>
-    </div>
-  </section>
-
-  <details class="card limits">
-    <summary id="limits-t"></summary>
-    <div id="limits-b"></div>
-  </details>
+  <div id="progress" class="progress hidden"><div class="pbar"><div id="bar"></div></div><span id="ptext"></span></div>
+  <div id="after" class="after hidden"></div>
 
   <footer id="foot"></footer>
 </div>
@@ -272,13 +188,13 @@ var I18N = {
     tagline: "حمّل فيديوهات تيك توك و إنستغرام و فيسبوك",
     labelUrl: "حط الليان هنا",
     placeholder: "https://www.tiktok.com/@...",
-    go: "جيب الفيديو",
+    go: "حمّل الفيديو",
+    paste: "لصق",
     analyzing: "كنقلب على الفيديو...",
     badUrl: "هاد الليان ما مفهومش. خاصو يكون من TikTok ولا Instagram ولا Facebook.",
     notFound: "ما لقيتش الفيديو. تأكد أنو عام (ماشي خاص) والليان صحيح.",
     rate: "بزاف ديال الطلبات. تسنى شي 5 ثواني وعاود.",
     netErr: "ما قدرتش نوصل للخدمة. تحقق من الإنترنت وعاود.",
-    pickQuality: "اختار الجودة",
     download: "تحميل",
     downloading: "كنحمّل...",
     done: "تحمّل. لقاه فـ ملفات التليفون (Files) ولا فـ التنزيلات.",
@@ -293,24 +209,20 @@ var I18N = {
     clean: "بلا علامة",
     bigFile: "الفيديو كبير بزاف ({s}). غادي نفتحه ليك مباشرة باش تحمّلو من المتصفح.",
     shareNo: "المشاركة ما متوفرةش فهاد المتصفح. استعمل زر التحميل.",
-    botTitle: "بوت للبيسي (ويندوز): ليستة كاملة ديال الفيديوهات",
-    botBody: "نسخة 3: برنامج بصح، بأيقونة على الديسكتوب و لوحة تحكم (ليستة، تصاور، اختيار، تقدّم، سرعة، جودة، مجلد، تاريخ). حمّل الـ ZIP، حلّو، و ضغط مرتين على install.bat — كيسطّب بوحدو و كيدير الأيقونة. و فيه uninstall.bat باش تحيّدو.",
-    limitsTitle: "شنو كيخدم و شنو لا",
-    limitsBody: "<b>TikTok:</b> كيخدم، وكتلقى أكثر من جودة (HD إلى كانت متوفرة).<br><b>Instagram:</b> غير الفيديوهات و التصاور العمومية، وجودة وحدة (اللي كتعطيها إنستغرام).<br><b>Facebook:</b> الفيديوهات العمومية، غالباً HD و SD.<br><b>ما كيخدمش:</b> الحسابات الخاصة، الستوريز، الفيديوهات اللي كتحتاج تسجيل الدخول، و البث المباشر.<br><b>الصور:</b> على iPhone، من بعد التحميل كتقدر تحفظ الفيديو فـ الصور بضغطة على «حفظ فـ الصور».<br><b>الخصوصية:</b> الليان كيتصيفط لخدمة استخراج مجانية (tikwm و irengcloud). ما كنسجلوش شي حاجة عليك.",
-    foot: "SGHIR SAVE — صفحة مجانية بلا حساب. ماشي تابعة لـ TikTok ولا Meta.<br>حمّل غير المحتوى اللي عندك الحق فيه."
+    foot: "SGHIR SAVE — صفحة مجانية بلا حساب، ماشي تابعة لـ TikTok ولا Meta."
   },
   fr: {
     dir: "ltr",
     tagline: "Télécharge des vidéos TikTok, Instagram et Facebook",
     labelUrl: "Colle le lien ici",
     placeholder: "https://www.tiktok.com/@...",
-    go: "Récupérer la vidéo",
+    go: "Télécharger la vidéo",
+    paste: "Coller",
     analyzing: "Recherche de la vidéo...",
     badUrl: "Lien non reconnu. Il doit venir de TikTok, Instagram ou Facebook.",
     notFound: "Vidéo introuvable. Vérifie qu'elle est publique et que le lien est correct.",
     rate: "Trop de requêtes. Attends 5 secondes et réessaie.",
     netErr: "Service injoignable. Vérifie ta connexion et réessaie.",
-    pickQuality: "Choisis la qualité",
     download: "Télécharger",
     downloading: "Téléchargement...",
     done: "Téléchargé. Tu le trouves dans Fichiers / Téléchargements.",
@@ -325,24 +237,20 @@ var I18N = {
     clean: "sans filigrane",
     bigFile: "Fichier très lourd ({s}). On l'ouvre directement pour le télécharger.",
     shareNo: "Partage non disponible dans ce navigateur. Utilise le bouton télécharger.",
-    botTitle: "Bot pour PC (Windows) : la liste complète des vidéos",
-    botBody: "Version 3 : un vrai programme Windows avec son icône sur le bureau et un panneau complet (liste, vignettes, sélection, progression, vitesse, qualité, dossier, historique). Télécharge le ZIP, décompresse-le et double-clique sur install.bat. Uninstall.bat le retire.",
-    limitsTitle: "Ce qui marche et ce qui ne marche pas",
-    limitsBody: "<b>TikTok :</b> fonctionne, plusieurs qualités quand elles existent (HD).<br><b>Instagram :</b> vidéos et photos publiques, une seule qualité (celle d'Instagram).<br><b>Facebook :</b> vidéos publiques, souvent HD et SD.<br><b>Ne marche pas :</b> comptes privés, stories, contenus derrière une connexion, lives.<br><b>iPhone :</b> après le téléchargement, touche « Enregistrer dans Photos ».<br><b>Confidentialité :</b> le lien est envoyé à un service d'extraction gratuit (tikwm et irengcloud). Rien n'est conservé sur cette page.",
-    foot: "SGHIR SAVE — page gratuite, sans compte. Non affiliée à TikTok ni Meta.<br>Télécharge seulement ce que tu as le droit de télécharger."
+    foot: "SGHIR SAVE — page gratuite, sans compte. Non affiliée à TikTok ni Meta."
   },
   en: {
     dir: "ltr",
     tagline: "Download videos from TikTok, Instagram and Facebook",
     labelUrl: "Paste the link here",
     placeholder: "https://www.tiktok.com/@...",
-    go: "Get the video",
+    go: "Download the video",
+    paste: "Paste",
     analyzing: "Looking for the video...",
     badUrl: "Link not recognised. It must be from TikTok, Instagram or Facebook.",
     notFound: "Video not found. Check that it is public and the link is correct.",
     rate: "Too many requests. Wait 5 seconds and try again.",
     netErr: "Service unreachable. Check your connection and try again.",
-    pickQuality: "Pick a quality",
     download: "Download",
     downloading: "Downloading...",
     done: "Downloaded. Look in Files / Downloads.",
@@ -357,11 +265,7 @@ var I18N = {
     clean: "no watermark",
     bigFile: "Large file ({s}). Opening it directly so the browser can download it.",
     shareNo: "Sharing is not available in this browser. Use the download button.",
-    botTitle: "PC bot (Windows): the full list of videos on a page",
-    botBody: "Version 3: a real Windows program with its own desktop icon and a full control panel (list, thumbnails, selection, progress, speed, quality, folder, history). Download the ZIP, unzip it and double-click install.bat. uninstall.bat removes it.",
-    limitsTitle: "What works and what doesn't",
-    limitsBody: "<b>TikTok:</b> works, several qualities when available (HD).<br><b>Instagram:</b> public videos and photos, one quality only (the one Instagram serves).<br><b>Facebook:</b> public videos, usually HD and SD.<br><b>Doesn't work:</b> private accounts, stories, anything behind a login, live streams.<br><b>iPhone:</b> after the download, tap \"Save to Photos\".<br><b>Privacy:</b> the link is sent to a free extraction service (tikwm and irengcloud). Nothing is stored on this page.",
-    foot: "SGHIR SAVE — free page, no account. Not affiliated with TikTok or Meta.<br>Download only what you have the right to download."
+    foot: "SGHIR SAVE — free page, no account. Not affiliated with TikTok or Meta."
   }
 };
 
@@ -381,15 +285,11 @@ function applyLang(l){
   document.getElementById("label-url").textContent = t("labelUrl");
   document.getElementById("url").placeholder = t("placeholder");
   document.getElementById("go").textContent = t("go");
-  document.getElementById("bot-title").textContent = t("botTitle");
-  document.getElementById("bot-body").textContent = t("botBody");
-  document.getElementById("limits-t").textContent = t("limitsTitle");
-  document.getElementById("limits-b").innerHTML = t("limitsBody");
-  document.getElementById("foot").innerHTML = t("foot");
+  document.getElementById("pasteLabel").textContent = t("paste");
+  document.getElementById("foot").textContent = t("foot");
   Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function(b){
     b.classList.toggle("on", b.getAttribute("data-lang") === l);
   });
-  if (lastResult) renderOptions();
 }
 
 /* ---------------- helpers ---------------- */
@@ -550,198 +450,24 @@ async function fromFacebook(url){
   return { platform: "facebook", title: title, author: "", duration: 0, thumb: j.thumbnail || "", options: opts };
 }
 
-/* best-effort file size for options that don't report it */
-async function probeSize(opt){
-  try {
-    var to = timeout(12000);
-    var res = await fetch(opt.url, { method: "HEAD", signal: to.signal });
-    to.clear();
-    var cl = res.headers.get("content-length");
-    if (cl) return parseInt(cl, 10) || 0;
-  } catch (e) { /* HEAD blocked, try a range */ }
-  try {
-    var to2 = timeout(12000);
-    var res2 = await fetch(opt.url, { signal: to2.signal, headers: { "Range": "bytes=0-1" } });
-    to2.clear();
-    var cr = res2.headers.get("content-range");
-    if (cr && cr.indexOf("/") > -1) return parseInt(cr.split("/")[1], 10) || 0;
-  } catch (e) { /* ignore */ }
-  return 0;
-}
 
-function probeDims(opt){
-  return new Promise(function(resolve){
-    var v, done = false;
-    function fin(txt){
-      if (done) return;
-      done = true;
-      try { v.removeAttribute("src"); v.load(); } catch (e) {}
-      resolve(txt || "");
-    }
-    try {
-      v = document.createElement("video");
-      v.preload = "metadata"; v.muted = true; v.playsInline = true; v.setAttribute("playsinline", "");
-      v.onloadedmetadata = function(){ fin(v.videoWidth && v.videoHeight ? v.videoWidth + "×" + v.videoHeight : ""); };
-      v.onerror = function(){ fin(""); };
-      setTimeout(function(){ fin(""); }, 9000);
-      v.src = opt.url;
-    } catch (e) { resolve(""); }
-  });
-}
-
-/* ---------------- state + render ---------------- */
-var lastResult = null;
+/* ---------------- state ---------------- */
 var lastBlob = null;
 
-function renderOptions(){
-  if (!lastResult) return;
-  var box = $("options");
-  box.innerHTML = "";
-  lastResult.options.forEach(function(opt){
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "opt";
-    var left = document.createElement("div");
-    var l = document.createElement("div"); l.className = "lbl"; l.textContent = opt.label;
-    left.appendChild(l);
-    if (opt.sub) { var s = document.createElement("div"); s.className = "sub"; s.textContent = opt.sub; left.appendChild(s); }
-    var dl = document.createElement("div"); dl.className = "dl"; dl.textContent = t("download");
-    b.appendChild(left); b.appendChild(dl);
-    b.addEventListener("click", function(){ startDownload(opt, b); });
-    box.appendChild(b);
-  });
-}
-
-function showResult(r){
-  lastResult = r;
-  $("result").classList.remove("hidden");
-  try { $("result").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){}
-  $("after").classList.add("hidden");
-  $("progress").classList.add("hidden");
-  var thumb = $("thumb");
-  if (r.thumb) { thumb.src = r.thumb; thumb.style.display = "block"; }
-  else { thumb.removeAttribute("src"); thumb.style.display = "none"; }
-  var play = $("play");
-  play.classList.toggle("hidden", !(r.options.length && r.options[0].kind === "video"));
-  play.onclick = function(){
-    if (!lastBlob) { setStatus("", t("pickQuality") + " ⬇", false); }
-  };
-  $("title").textContent = r.title || "";
-  $("title").style.display = r.title ? "block" : "none";
-
-  var meta = $("meta");
-  meta.innerHTML = "";
-  function add(txt){ if (!txt) return; var s = document.createElement("span"); s.textContent = txt; meta.appendChild(s); }
-  add(r.platform.charAt(0).toUpperCase() + r.platform.slice(1));
-  if (r.author) add(r.author);
-  if (r.duration) add(fmtDur(r.duration));
-  add(t("pickQuality"));
-
-  renderOptions();
-
-  /* fill in size and resolution where the API didn't give them */
-  function paintSub(i){
-    var btn = $("options").children[i];
-    if (!btn) return;
-    var txt = [r.options[i].sub, r.options[i].dims].filter(Boolean).join(" · ");
-    var sub = btn.querySelector(".sub");
-    if (!sub) { sub = document.createElement("div"); sub.className = "sub"; btn.firstChild.appendChild(sub); }
-    sub.textContent = txt;
-  }
-  r.options.forEach(function(opt, i){
-    if (!opt.probe) { if (opt.sub) paintSub(i); return; }
-    if (!opt.sub) {
-      probeSize(opt).then(function(size){
-        if (size) opt.sub = fmtBytes(size);
-        paintSub(i);
-      });
-    } else { paintSub(i); }
-    if (opt.kind === "video") {
-      probeDims(opt).then(function(dims){
-        if (dims) { opt.dims = dims; paintSub(i); }
-      });
-    }
-  });
-}
-
-/* ---------------- download ---------------- */
 function extFor(opt){
-  if (opt.kind === "image") return "jpg";
-  return "mp4";
+  return opt.kind === "image" ? "jpg" : "mp4";
 }
 
-async function startDownload(opt, btn){
-  if (!lastResult) return;
-  btn.classList.add("busy");
-  var prog = $("progress"), bar = $("bar"), ptxt = $("ptext");
-  prog.classList.remove("hidden");
-  bar.style.width = "0%"; ptxt.textContent = t("downloading");
+/* best quality available: HD first, then the clean file, then anything */
+function pickBest(r){
+  var vids = r.options.filter(function(o){ return o.kind === "video"; });
+  return (vids.length ? vids : r.options)[0];
+}
+
+function clearAfter(){
+  lastBlob = null;
   $("after").classList.add("hidden");
-  setStatus("", "");
-
-  var name = safeName(lastResult.title, lastResult.platform + "-video") + "." + extFor(opt);
-
-  try {
-    var res = await fetch(opt.url, { mode: "cors" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    var total = parseInt(res.headers.get("content-length") || "0", 10);
-
-    if (total && total > 260 * 1024 * 1024) {
-      prog.classList.add("hidden");
-      setStatus("ok", fmt(t("bigFile"), { s: fmtBytes(total) }), false);
-      window.open(opt.url, "_blank", "noopener");
-      btn.classList.remove("busy");
-      return;
-    }
-
-    var blob;
-    if (res.body && total && total > 1024 * 1024 && typeof res.body.getReader === "function") {
-      var reader = res.body.getReader();
-      var chunks = [], got = 0;
-      while (true) {
-        var step = await reader.read();
-        if (step.done) break;
-        chunks.push(step.value);
-        got += step.value.length;
-        var pct = Math.min(99, Math.round((got / total) * 100));
-        bar.style.width = pct + "%";
-        ptxt.textContent = pct + "% · " + fmtBytes(got) + " / " + fmtBytes(total);
-      }
-      blob = new Blob(chunks, { type: opt.mime || "video/mp4" });
-    } else {
-      blob = await res.blob();
-      bar.style.width = "100%";
-    }
-
-    bar.style.width = "100%";
-    ptxt.textContent = "100%";
-    lastBlob = { blob: blob, name: name, mime: opt.mime || "video/mp4" };
-    saveBlob(blob, name);
-    setStatus("ok", t("done"), false);
-    showAfter();
-  } catch (e) {
-    prog.classList.add("hidden");
-    setStatus("err", t("notFound"), false);
-    /* last resort: let the browser try the direct link */
-    var after = $("after");
-    after.classList.remove("hidden");
-    after.innerHTML = "";
-    var a = document.createElement("button");
-    a.type = "button"; a.className = "hi"; a.textContent = t("openDirect");
-    a.onclick = function(){ window.open(opt.url, "_blank", "noopener"); };
-    after.appendChild(a);
-  } finally {
-    btn.classList.remove("busy");
-  }
-}
-
-function saveBlob(blob, name){
-  var u = URL.createObjectURL(blob);
-  var a = document.createElement("a");
-  a.href = u; a.download = name; a.rel = "noopener";
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); }, 90000);
+  $("after").innerHTML = "";
 }
 
 function showAfter(){
@@ -768,25 +494,98 @@ function showAfter(){
   again.type = "button"; again.textContent = t("again");
   again.onclick = function(){
     $("url").value = "";
-    $("result").classList.add("hidden");
+    $("progress").classList.add("hidden");
     setStatus("", "");
     markPlatform(null);
-    lastResult = null; lastBlob = null;
+    clearAfter();
     $("url").focus();
   };
   after.appendChild(again);
 }
 
-/* ---------------- main flow ---------------- */
-async function analyze(){
-  var raw = $("url").value;
-  var d = detect(raw);
+function showDirect(url){
+  var after = $("after");
+  after.classList.remove("hidden");
+  after.innerHTML = "";
+  var a = document.createElement("button");
+  a.type = "button"; a.className = "hi"; a.textContent = t("openDirect");
+  a.onclick = function(){ window.open(url, "_blank", "noopener"); };
+  after.appendChild(a);
+}
+
+function saveBlob(blob, name){
+  var u = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = u; a.download = name; a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); }, 90000);
+}
+
+/* ---------------- download ---------------- */
+async function grab(r, opt){
+  var prog = $("progress"), bar = $("bar"), ptxt = $("ptext");
+  var name = safeName(r.title, r.platform + "-video") + "." + extFor(opt);
+  var label = (opt.label ? opt.label + " · " : "") + (opt.sub || "");
+
+  prog.classList.remove("hidden");
+  bar.style.width = "0%";
+  ptxt.textContent = t("downloading");
+  setStatus("", label ? label + " · " + t("downloading") : t("downloading"), true);
+
+  try {
+    var res = await fetch(opt.url, { mode: "cors" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var total = parseInt(res.headers.get("content-length") || "0", 10);
+
+    if (total && total > 260 * 1024 * 1024) {
+      prog.classList.add("hidden");
+      setStatus("ok", fmt(t("bigFile"), { s: fmtBytes(total) }), false);
+      window.open(opt.url, "_blank", "noopener");
+      return;
+    }
+
+    var blob;
+    if (res.body && total && total > 1024 * 1024 && typeof res.body.getReader === "function") {
+      var reader = res.body.getReader();
+      var chunks = [], got = 0;
+      while (true) {
+        var step = await reader.read();
+        if (step.done) break;
+        chunks.push(step.value);
+        got += step.value.length;
+        var pct = Math.min(99, Math.round((got / total) * 100));
+        bar.style.width = pct + "%";
+        ptxt.textContent = pct + "% · " + fmtBytes(got) + " / " + fmtBytes(total);
+      }
+      blob = new Blob(chunks, { type: opt.mime || "video/mp4" });
+    } else {
+      blob = await res.blob();
+    }
+
+    bar.style.width = "100%";
+    ptxt.textContent = "100%";
+    lastBlob = { blob: blob, name: name, mime: opt.mime || "video/mp4" };
+    saveBlob(blob, name);
+    setStatus("ok", t("done"), false);
+    showAfter();
+  } catch (e) {
+    prog.classList.add("hidden");
+    setStatus("err", t("notFound"), false);
+    showDirect(opt.url);
+  }
+}
+
+/* ---------------- main flow: paste, detect, download ---------------- */
+async function run(){
+  var d = detect($("url").value);
   if (!d) { setStatus("err", t("emptyUrl"), false); return; }
   if (d.platform === "unknown") { setStatus("err", t("badUrl"), false); markPlatform(null); return; }
 
   markPlatform(d.platform);
+  clearAfter();
+  $("progress").classList.add("hidden");
   $("go").disabled = true;
-  $("result").classList.add("hidden");
   setStatus("", t("analyzing"), true);
 
   try {
@@ -794,8 +593,7 @@ async function analyze(){
     if (d.platform === "tiktok") r = await fromTikTok(d.url);
     else if (d.platform === "instagram") r = await fromInstagram(d.url);
     else r = await fromFacebook(d.url);
-    setStatus("", "");
-    showResult(r);
+    await grab(r, pickBest(r));
   } catch (e) {
     var msg = String(e && e.message || "");
     var text = t("notFound");
@@ -808,8 +606,8 @@ async function analyze(){
 }
 
 /* ---------------- wiring ---------------- */
-$("go").addEventListener("click", analyze);
-$("url").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); analyze(); } });
+$("go").addEventListener("click", run);
+$("url").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); run(); } });
 $("url").addEventListener("input", function(){
   var d = detect($("url").value);
   markPlatform(d && d.platform !== "unknown" ? d.platform : null);
@@ -817,7 +615,7 @@ $("url").addEventListener("input", function(){
 $("paste").addEventListener("click", async function(){
   try {
     var txt = await navigator.clipboard.readText();
-    if (txt) { $("url").value = txt.trim(); $("url").dispatchEvent(new Event("input")); analyze(); }
+    if (txt) { $("url").value = txt.trim(); $("url").dispatchEvent(new Event("input")); run(); }
   } catch (e) {
     $("url").focus();
   }
@@ -826,31 +624,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".langs button"), functio
   b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
 });
 
-var BOT_BASE = "https://sghir-tv-config.github.io/sghir-save/";
-var BOT_ZIP = "https://drive.google.com/file/d/1TWxCJE7oytQOre75kus-MljZlaSYE3q9/view?usp=sharing";
-$("bot-zip").addEventListener("click", function(){ window.location.href = BOT_ZIP; });
-$("bot-read").addEventListener("click", function(){ window.location.href = BOT_BASE + "README-AR.txt?v=3"; });
-
 applyLang(lang);
-
-/* ---------------- home-screen extras: steps + paste label ---------------- */
-var EXTRA = {
-  ar: { s1: "حط الليان", s2: "اختار الجودة", s3: "حمّل", paste: "لصق" },
-  fr: { s1: "Colle le lien", s2: "Choisis la qualit\u00e9", s3: "T\u00e9l\u00e9charge", paste: "Coller" },
-  en: { s1: "Paste the link", s2: "Pick the quality", s3: "Download", paste: "Paste" }
-};
-function paintExtra(){
-  var e = EXTRA[lang] || EXTRA.ar;
-  var a = $("step1"), b = $("step2"), c = $("step3"), p = $("pasteLabel");
-  if (a) a.textContent = e.s1;
-  if (b) b.textContent = e.s2;
-  if (c) c.textContent = e.s3;
-  if (p) p.textContent = e.paste;
-}
-Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function(btn){
-  btn.addEventListener("click", paintExtra);
-});
-paintExtra();
 })();
 </script>
 </body>
