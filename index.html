@@ -126,6 +126,19 @@
   .after button:active{transform:scale(.99)}
   .after button.hi{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04140f;border:0;box-shadow:0 8px 20px rgba(34,211,166,.22)}
 
+  .pick{margin-bottom:12px;animation:fadeUp .25s ease both}
+  .pick-label{font-size:12.5px;color:var(--dim);font-weight:700;margin-bottom:9px}
+  .pick-row{display:flex;gap:8px;flex-wrap:wrap}
+  .pick-row button{
+    flex:1 1 96px;min-width:0;background:var(--card2);border:1px solid var(--line);
+    border-radius:13px;padding:12px 13px;color:var(--txt);font-family:inherit;
+    cursor:pointer;text-align:start;touch-action:manipulation;transition:transform .12s, border-color .15s
+  }
+  .pick-row button:active{transform:scale(.99);border-color:var(--acc)}
+  .pick-row .lbl{display:block;font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pick-row .sub{display:block;font-size:11px;color:var(--dim);margin-top:3px;unicode-bidi:plaintext}
+  .hint{margin:10px 2px 0;font-size:11.5px;line-height:1.7;color:#7d8ba1;text-align:center;animation:fadeUp .25s ease both}
+
   footer{text-align:center;font-size:11px;color:#5d6b80;line-height:1.75;padding:14px 4px 0}
   a{color:var(--acc2)}
   .hidden{display:none !important}
@@ -170,9 +183,15 @@
     </div>
   </section>
 
+  <div id="pick" class="pick hidden">
+    <div class="pick-label" id="pickLabel"></div>
+    <div id="pickRow" class="pick-row"></div>
+  </div>
+
   <div id="status" class="status hidden"></div>
   <div id="progress" class="progress hidden"><div class="pbar"><div id="bar"></div></div><span id="ptext"></span></div>
   <div id="after" class="after hidden"></div>
+  <p id="hint" class="hint hidden"></p>
 
   <footer id="foot"></footer>
 </div>
@@ -190,11 +209,14 @@ var I18N = {
     placeholder: "https://www.tiktok.com/@...",
     go: "حمّل الفيديو",
     paste: "لصق",
+    pickQuality: "اختار الجودة",
+    saveHint: "باش يمشي الفيديو للصور: اضغط «حفظ فـ الصور» ومن بعد «Save Video» فـ نافذة المشاركة.",
     analyzing: "كنقلب على الفيديو...",
     badUrl: "هاد الليان ما مفهومش. خاصو يكون من TikTok ولا Instagram ولا Facebook.",
     notFound: "ما لقيتش الفيديو. تأكد أنو عام (ماشي خاص) والليان صحيح.",
     rate: "بزاف ديال الطلبات. تسنى شي 5 ثواني وعاود.",
     netErr: "ما قدرتش نوصل للخدمة. تحقق من الإنترنت وعاود.",
+    pickQuality: "اختار الجودة",
     download: "تحميل",
     downloading: "كنحمّل...",
     done: "تحمّل. لقاه فـ ملفات التليفون (Files) ولا فـ التنزيلات.",
@@ -218,11 +240,14 @@ var I18N = {
     placeholder: "https://www.tiktok.com/@...",
     go: "Télécharger la vidéo",
     paste: "Coller",
+    pickQuality: "Choisis la qualité",
+    saveHint: "Pour la mettre dans Photos : touche « Enregistrer dans Photos » puis « Enregistrer la vidéo » dans le partage.",
     analyzing: "Recherche de la vidéo...",
     badUrl: "Lien non reconnu. Il doit venir de TikTok, Instagram ou Facebook.",
     notFound: "Vidéo introuvable. Vérifie qu'elle est publique et que le lien est correct.",
     rate: "Trop de requêtes. Attends 5 secondes et réessaie.",
     netErr: "Service injoignable. Vérifie ta connexion et réessaie.",
+    pickQuality: "Choisis la qualité",
     download: "Télécharger",
     downloading: "Téléchargement...",
     done: "Téléchargé. Tu le trouves dans Fichiers / Téléchargements.",
@@ -246,11 +271,14 @@ var I18N = {
     placeholder: "https://www.tiktok.com/@...",
     go: "Download the video",
     paste: "Paste",
+    pickQuality: "Pick the quality",
+    saveHint: "To get it into Photos: tap Save to Photos, then Save Video in the share sheet.",
     analyzing: "Looking for the video...",
     badUrl: "Link not recognised. It must be from TikTok, Instagram or Facebook.",
     notFound: "Video not found. Check that it is public and the link is correct.",
     rate: "Too many requests. Wait 5 seconds and try again.",
     netErr: "Service unreachable. Check your connection and try again.",
+    pickQuality: "Pick a quality",
     download: "Download",
     downloading: "Downloading...",
     done: "Downloaded. Look in Files / Downloads.",
@@ -286,6 +314,8 @@ function applyLang(l){
   document.getElementById("url").placeholder = t("placeholder");
   document.getElementById("go").textContent = t("go");
   document.getElementById("pasteLabel").textContent = t("paste");
+  document.getElementById("pickLabel").textContent = t("pickQuality");
+  document.getElementById("hint").textContent = t("saveHint");
   document.getElementById("foot").textContent = t("foot");
   Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function(b){
     b.classList.toggle("on", b.getAttribute("data-lang") === l);
@@ -458,14 +488,28 @@ function extFor(opt){
   return opt.kind === "image" ? "jpg" : "mp4";
 }
 
-/* best quality available: HD first, then the clean file, then anything */
-function pickBest(r){
-  var vids = r.options.filter(function(o){ return o.kind === "video"; });
-  return (vids.length ? vids : r.options)[0];
+/* light quality chooser: one row of buttons, no other screen */
+function showPicker(r){
+  var box = $("pickRow");
+  box.innerHTML = "";
+  r.options.forEach(function(opt){
+    var b = document.createElement("button");
+    b.type = "button";
+    var l = document.createElement("span"); l.className = "lbl"; l.textContent = opt.label;
+    b.appendChild(l);
+    if (opt.sub) { var sp = document.createElement("span"); sp.className = "sub"; sp.textContent = opt.sub; b.appendChild(sp); }
+    b.addEventListener("click", function(){
+      $("pick").classList.add("hidden");
+      grab(r, opt);
+    });
+    box.appendChild(b);
+  });
+  $("pick").classList.remove("hidden");
 }
 
 function clearAfter(){
   lastBlob = null;
+  $("hint").classList.add("hidden");
   $("after").classList.add("hidden");
   $("after").innerHTML = "";
 }
@@ -474,6 +518,7 @@ function showAfter(){
   var after = $("after");
   after.classList.remove("hidden");
   after.innerHTML = "";
+  $("hint").classList.remove("hidden");
 
   var share = document.createElement("button");
   share.type = "button"; share.className = "hi"; share.textContent = t("share");
@@ -495,6 +540,7 @@ function showAfter(){
   again.onclick = function(){
     $("url").value = "";
     $("progress").classList.add("hidden");
+    $("pick").classList.add("hidden");
     setStatus("", "");
     markPlatform(null);
     clearAfter();
@@ -584,6 +630,7 @@ async function run(){
 
   markPlatform(d.platform);
   clearAfter();
+  $("pick").classList.add("hidden");
   $("progress").classList.add("hidden");
   $("go").disabled = true;
   setStatus("", t("analyzing"), true);
@@ -593,7 +640,8 @@ async function run(){
     if (d.platform === "tiktok") r = await fromTikTok(d.url);
     else if (d.platform === "instagram") r = await fromInstagram(d.url);
     else r = await fromFacebook(d.url);
-    await grab(r, pickBest(r));
+    if (r.options.length > 1) { setStatus("", ""); showPicker(r); }
+    else { await grab(r, r.options[0]); }
   } catch (e) {
     var msg = String(e && e.message || "");
     var text = t("notFound");
