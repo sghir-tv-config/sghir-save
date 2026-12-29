@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SGHIR SAVE">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAACr1BMVEUi06Yi06ci0qch0qgh0agh0akh0aoh0Koh0Ksg0Ksgz6sgz6wgz60gzq0gzq4gza4fza4fza8fzLAfzLEfy7Efy7Iey7IeyrMeyrQeybQeybUdybUdyLUdyLYdyLcdx7cdx7gdxrgcxrkcxrocxbocxbscxLscxLwbxLwbw70bw74bwr4bwr8awr8awcAawcEawMEawMIav8IZv8MZv8QZvsQZvsUZvcUZvcYYvcYYvccYvMcYvMgYu8gYu8kXu8kXu8oXusoXussXucsXucwWuc0WuM0WuM4Wt84Wt88WttAVttD///9M0cqi5+Qox8AVttFe1dC+7uwxycQVtdFy2tccw77d9vU9y8iI394gw8AVtdJLz82i5uUnxcNd09O+7e0wx8dx2NkbwcIVtNPd9vY8ycuI3t8fwcRLzdCh5ecmwsYUtNNc0dW+7e4vxcoUtNRw19savsXd9fY7x84Us9SH3eEev8dKy9Kh5OglwMoUs9Vb0Ne+7O8uws1w1d0ZvMjd9fc6xdEUstWH3OMdvcoUstZJydWh4+kkvs1bztq96/AtwNBv1N8Yusw5w9MTsteG2+Ucus4TsddIyNig4usjvNBazdy96/EsvtMTsdhu0uEXt8/d9Pg5wtaG2eYbuNETsNiG2ecTsNk4wddu0uIXt9C96vIsvdRazN2g4uwiutJIxtoTsNoTr9oSr9osvtQSr9siu9FIx9mG2uYcudASrttv0+EXuM8SrtxazNwju9FIx9iG2uUcuc/d9fg5wtUSrd1v0+AYuM4tv9IRrd0Rrd45w9QYuc0RrN5azdsRrN+g4uojvM9IyNctwNERq+Cg4+ojvc9JyNcRq+EQq+EQquEQquIQqeIQqeMQqeQQqOQPqOQPqOUPp+UPp+YPp+cPpucOpugOpegOpelyVwXvAAAF20lEQVR42tXbh1uWVRgG8LuwMiutpEV7oIWZVFIiZEkkYU9le9CO9rI9qIwGDbNhkUZDipZtKi3aNNSiYcNIi1TiD+mc98ME+cZ7znne77ru+y/4Xd/1fuc97zMAYKONbQoKCoYN28Rm081shg/ffMSILWy23Mpm5MhRo7bexmbbKKNHFxYWbre9yQ5RdtzJpKioaOdddo2y2+4me5jsuVeUvfcxKS4uHjNm7Nh9TfazKSkpGTduf5Px4w+wmTChtLT0QJuDDraZOLGsrOwQm0MnTSovL588uaKiopLRXMlormQ0V4LQfBgIzRGazTwFhGaD5jNPAaH5cBCaDZrPfAQIzVNBaJ4KQnMKTWaO0Gxmi6YzV4HQXAVCcxUIzUeC0Byh2czVIDQbNJ+5GoRmg+YzV4PQfBQIzdNAaJ4GQnMKTWaO0Gxmi6Yz14DQXANCcw0IzUeD0Byh2cy1IDQbNJ+5FoRmg+Yz14LQPB2E5ukgNB8DQnMKTWaO0MFmOTavZosO/51Fjjs+j+YZ0Hg2xOSE/JlnQON5tmg58aR8mU+Gxn9QUjnl1PyYU+jQc6MfLaednhdzhA4+6+T/nHFmHsx10DifZUDOSt5s0ArvlIFoOfucpM110HgPyuCcm7DZoBXe3Rug5bzzEzXXQeO+IUNywYUJmuuhcUcaipaLLk7ObNAK9zpJl0suTcpcD427qKTPZQmZ66Fxf86AlsuvSMR8JTTu/JIxVyVhtujw75TMaLn6Gn3zTGh8W0m2XHudtnkmNL4Hs6Ll+huUzTdC4xtWcuSmm1XNKXTod3cutMgtmuYIHVwryI2WW2/TMzdAo74RAy1yu5rZoBVqMrHQcsedSuYGaNSR4qFFZt2lYm6ARu0rLloa79Yw3wONel1stMi994Wbm6BRY3RAi9wfbDZohbqoE1oeeDDQ3ASNWq4bWuShMLNFh9efXdEy++EQs0Er1Myd0SJzHvE3N0Gjzu+BlsZHvc2PQaM34YMWeXyup/kJaPRT/NAiT/qZ+9GBPSBftDQ/5WNOoUP7Vt5okXke5ggd3GsLQMv8p53NLdDoD4agRZ551tFs0Ao9zTC0PPe8m7kFGn3YQLTIglYXcws0esfBaBEX8wvQ6HcHk19sdTG3QaNHH/pMv+T0O7cZtMJcQZj55VcczW3QmIUIIb/6mtN/0JojdPD8RoB5odNZlzJbdPjMiTf59Td8zAatMCfja37T7Z2yzvwWNGZ7/MgLWj3Nb0NjHsmH7PzuXm9+BxozVB5mc0vyNqfQoXNfzuT57zre6waZI3TwrJqreaHrXXSwuR0a83Vu5Ob3As0GrTAT6GR+3/U7ZYi5HRpzjA7kDxaFm9uhMXsZm2zOOQXzYmjMi8Y1f/iRirkDGjOu8cg+391pzQatMJcby/yxe30jg7kDGrPEMcjNn+iZLTp8/jm3+VOPOlJGs0ErzGznIn/2uaq5Axpz5tnJX3zpU6/LYu6Exmx8VvNXX2ubO6Exz5/tnPvGp5ab3WzQCjsImc3zvOrPOcyd0NibyHjO+dXMc5m/hcbeRKZzzqs3kdu8BBq7HunPublJmQ1aYdcj3Tm31K8HFMe8BBr7KWnOuWUJmr+Dxk7N0HPOs9cWzxyhg/dTNjB/79nTjGvugsYe0CDyDz8mbTZohT2ggeaffHvH8c1d0NhdWk/273c7mC06fHdpHblxqe9cgZPZoBX2rfrNc5blx9wFjR2xiDz7Z+/5DUfzcmjstUXnnP/Miat5OTT22kR++TWP5ggdvNcmv/nPI3mYLToPu3i6ZoPmM/8OQvMKEJpXgND8BwjNEZrN3A1Cs0HzmbtBaDZoPnM3CM1/gtC8EoTmlSA0p9Bk5gjNZrZoOvMqEJpXgdD8FwjNf4PQHKHZzD0gNBs0n7kHhGaD5jP3gND8DwjNq0FoXg1CcwpNZo7QbGaLpjOvAaF5DQjNa0FoNmg+81oQmntBaDZoPnMvCM0GzWfuBaH5XxCa+0Bo7gOhue8/OQaFfVHZePMAAAAASUVORK5CYII=">
+<title>SGHIR SAVE</title>
+<style>
+  :root{
+    --bg:#080b11; --card:#11161f; --card2:#171e2a; --line:#222c3c;
+    --txt:#eef2f8; --dim:#93a1b8; --acc:#22d3a6; --acc2:#0ea5e9; --warn:#f5b942; --err:#ff6b6b;
+    --r:20px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 65% at 50% -8%, rgba(34,211,166,.20), transparent 62%),
+      radial-gradient(85% 55% at 92% -4%, rgba(14,165,233,.18), transparent 58%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    min-height:100vh;
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust:100%;
+    overscroll-behavior-y:none;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 18px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo{
+    width:46px;height:46px;border-radius:14px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--acc),var(--acc2));
+    display:grid;place-items:center;color:#04140f;font-size:18px;font-weight:900;
+    box-shadow:0 8px 22px rgba(34,211,166,.32), inset 0 1px 0 rgba(255,255,255,.35);
+    padding-inline-start:2px;
+  }
+  h1{font-size:18px;margin:0;letter-spacing:.3px;line-height:1.2}
+  #tagline{font-size:11.5px;color:var(--dim);margin:3px 0 0;line-height:1.35}
+  .langs{display:flex;gap:5px;flex:0 0 auto;background:rgba(17,22,31,.7);border:1px solid var(--line);padding:3px;border-radius:11px}
+  .langs button{
+    background:transparent;border:0;color:var(--dim);
+    font-size:11.5px;font-weight:800;padding:6px 9px;border-radius:8px;cursor:pointer;
+    font-family:inherit;touch-action:manipulation
+  }
+  .langs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04140f}
+
+  .card{
+    background:linear-gradient(180deg,#141b26 0%,#101620 100%);
+    border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;
+    box-shadow:0 12px 34px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.035)
+  }
+  label{display:block;font-size:12.5px;color:var(--dim);margin-bottom:9px;font-weight:700}
+  .input-row{display:flex;gap:9px}
+  input[type=url]{
+    flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+    border-radius:14px;padding:0 14px;height:52px;font-size:16px;font-family:inherit;
+    -webkit-appearance:none;appearance:none;transition:border-color .15s, box-shadow .15s
+  }
+  input[type=url]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(34,211,166,.14)}
+  input::placeholder{color:#5d6b80}
+  .ghost{
+    background:var(--card2);border:1px solid var(--line);color:var(--txt);
+    border-radius:14px;padding:0 14px;min-width:78px;height:52px;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;
+    flex:0 0 auto;touch-action:manipulation
+  }
+  .ghost:active{transform:scale(.97)}
+  button.primary{
+    width:100%;margin-top:11px;border:0;border-radius:15px;height:54px;
+    background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04140f;
+    font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;letter-spacing:.2px;
+    box-shadow:0 10px 26px rgba(34,211,166,.26);
+    touch-action:manipulation;transition:transform .12s, opacity .15s
+  }
+  button.primary:disabled{opacity:.55;box-shadow:none}
+  button.primary:active{transform:scale(.99)}
+
+  .platforms{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:700;color:var(--dim);background:var(--card2);
+    border:1px solid var(--line);padding:7px 12px;border-radius:999px;
+    user-select:none;-webkit-user-select:none
+  }
+  .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dim);opacity:.85;flex:0 0 auto}
+  .chip[data-p=tiktok]::before{background:#25f4ee}
+  .chip[data-p=instagram]::before{background:#e1306c}
+  .chip[data-p=facebook]::before{background:#1877f2}
+  .chip.hit{color:#04140f;background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+  .chip.hit::before{background:#04140f;opacity:.75}
+
+  .status{
+    display:flex;align-items:center;gap:10px;font-size:13px;padding:13px 15px;border-radius:14px;
+    background:var(--card2);border:1px solid var(--line);margin-bottom:12px;color:var(--dim);
+    line-height:1.5;animation:fadeUp .25s ease both
+  }
+  .status.err{color:#ffd7d7;background:#2a1618;border-color:#4a2226}
+  .status.ok{color:#c9ffe9;background:#0f2620;border-color:#1c463a}
+  .spinner{
+    width:15px;height:15px;border-radius:50%;flex:0 0 auto;
+    border:2px solid rgba(255,255,255,.18);border-top-color:var(--acc);animation:sp .8s linear infinite
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .progress{margin-bottom:12px;position:relative;height:30px;background:var(--card2);border-radius:10px;overflow:hidden;border:1px solid var(--line);animation:fadeUp .25s ease both}
+  .progress #bar{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .18s}
+  .progress span{position:absolute;inset:0;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#04140f;mix-blend-mode:screen}
+
+  .after{display:flex;gap:8px;flex-wrap:wrap;animation:fadeUp .25s ease both}
+  .after button{
+    flex:1;min-width:140px;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+    border-radius:13px;padding:13px;min-height:48px;font-size:13px;font-weight:700;
+    font-family:inherit;cursor:pointer;touch-action:manipulation
+  }
+  .after button:active{transform:scale(.99)}
+  .after button.hi{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04140f;border:0;box-shadow:0 8px 20px rgba(34,211,166,.22)}
+
+  footer{text-align:center;font-size:11px;color:#5d6b80;line-height:1.75;padding:14px 4px 0}
+  a{color:var(--acc2)}
+  .hidden{display:none !important}
+
+  @media (max-width:380px){
+    h1{font-size:16.5px}
+    .logo{width:42px;height:42px;border-radius:13px}
+    .ghost{min-width:60px;padding:0 10px}
+    .ghost span:last-child{display:none}
+    .card{padding:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">&#9654;</div>
+      <div>
+        <h1>SGHIR SAVE</h1>
+        <p id="tagline"></p>
+      </div>
+    </div>
+    <div class="langs">
+      <button data-lang="ar" type="button">ع</button>
+      <button data-lang="fr" type="button">FR</button>
+      <button data-lang="en" type="button">EN</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <label for="url" id="label-url"></label>
+    <div class="input-row">
+      <input id="url" type="url" inputmode="url" dir="auto" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="paste" class="ghost" type="button"><span aria-hidden="true">📋</span><span id="pasteLabel"></span></button>
+    </div>
+    <button id="go" class="primary" type="button"></button>
+    <div class="platforms">
+      <span class="chip" data-p="tiktok">TikTok</span>
+      <span class="chip" data-p="instagram">Instagram</span>
+      <span class="chip" data-p="facebook">Facebook</span>
+    </div>
+  </section>
+
+  <div id="status" class="status hidden"></div>
+  <div id="progress" class="progress hidden"><div id="bar"></div><span id="ptext"></span></div>
+  <div id="after" class="after hidden"></div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- translations ---------------- */
+var I18N = {
+  ar: {
+    dir: "rtl",
+    tagline: "حمّل فيديوهات تيك توك و إنستغرام و فيسبوك",
+    labelUrl: "حط الليان هنا",
+    placeholder: "https://www.tiktok.com/@...",
+    go: "حمّل الفيديو",
+    analyzing: "كنقلب على الفيديو...",
+    badUrl: "هاد الليان ما مفهومش. خاصو يكون من TikTok ولا Instagram ولا Facebook.",
+    notFound: "ما لقيتش الفيديو. تأكد أنو عام (ماشي خاص) والليان صحيح.",
+    rate: "بزاف ديال الطلبات. تسنى شي 5 ثواني وعاود.",
+    netErr: "ما قدرتش نوصل للخدمة. تحقق من الإنترنت وعاود.",
+    download: "تحميل",
+    downloading: "كنحمّل...",
+    done: "تحمّل. لقاه فـ ملفات التليفون (Files) ولا فـ التنزيلات.",
+    share: "حفظ فـ الصور",
+    openDirect: "فتح الفيديو مباشرة",
+    again: "فيديو آخر",
+    emptyUrl: "حط الليان الأول.",
+    clip: "كليب",
+    photos: "تصاور",
+    img: "صورة",
+    watermark: "مع علامة تيك توك",
+    clean: "بلا علامة",
+    bigFile: "الفيديو كبير بزاف ({s}). غادي نفتحه ليك مباشرة باش تحمّلو من المتصفح.",
+    shareNo: "المشاركة ما متوفرةش فهاد المتصفح. استعمل زر التحميل.",
+    foot: "SGHIR SAVE — صفحة مجانية بلا حساب، ماشي تابعة لـ TikTok ولا Meta."
+  },
+  fr: {
+    dir: "ltr",
+    tagline: "Télécharge des vidéos TikTok, Instagram et Facebook",
+    labelUrl: "Colle le lien ici",
+    placeholder: "https://www.tiktok.com/@...",
+    go: "Télécharger la vidéo",
+    analyzing: "Recherche de la vidéo...",
+    badUrl: "Lien non reconnu. Il doit venir de TikTok, Instagram ou Facebook.",
+    notFound: "Vidéo introuvable. Vérifie qu'elle est publique et que le lien est correct.",
+    rate: "Trop de requêtes. Attends 5 secondes et réessaie.",
+    netErr: "Service injoignable. Vérifie ta connexion et réessaie.",
+    download: "Télécharger",
+    downloading: "Téléchargement...",
+    done: "Téléchargé. Tu le trouves dans Fichiers / Téléchargements.",
+    share: "Enregistrer dans Photos",
+    openDirect: "Ouvrir la vidéo",
+    again: "Une autre vidéo",
+    emptyUrl: "Colle d'abord un lien.",
+    clip: "clip",
+    photos: "photos",
+    img: "image",
+    watermark: "avec filigrane TikTok",
+    clean: "sans filigrane",
+    bigFile: "Fichier très lourd ({s}). On l'ouvre directement pour le télécharger.",
+    shareNo: "Partage non disponible dans ce navigateur. Utilise le bouton télécharger.",
+    foot: "SGHIR SAVE — page gratuite, sans compte. Non affiliée à TikTok ni Meta."
+  },
+  en: {
+    dir: "ltr",
+    tagline: "Download videos from TikTok, Instagram and Facebook",
+    labelUrl: "Paste the link here",
+    placeholder: "https://www.tiktok.com/@...",
+    go: "Download the video",
+    analyzing: "Looking for the video...",
+    badUrl: "Link not recognised. It must be from TikTok, Instagram or Facebook.",
+    notFound: "Video not found. Check that it is public and the link is correct.",
+    rate: "Too many requests. Wait 5 seconds and try again.",
+    netErr: "Service unreachable. Check your connection and try again.",
+    download: "Download",
+    downloading: "Downloading...",
+    done: "Downloaded. Look in Files / Downloads.",
+    share: "Save to Photos",
+    openDirect: "Open the video",
+    again: "Another video",
+    emptyUrl: "Paste a link first.",
+    clip: "clip",
+    photos: "photos",
+    img: "image",
+    watermark: "with TikTok watermark",
+    clean: "no watermark",
+    bigFile: "Large file ({s}). Opening it directly so the browser can download it.",
+    shareNo: "Sharing is not available in this browser. Use the download button.",
+    foot: "SGHIR SAVE — free page, no account. Not affiliated with TikTok or Meta."
+  }
+};
+
+var lang = "ar";
+try { var saved = localStorage.getItem("ss_lang"); if (saved && I18N[saved]) lang = saved; } catch(e){}
+var T = I18N[lang];
+
+function t(k){ return T[k] || k; }
+function fmt(tpl, map){ return String(tpl).replace(/\{(\w+)\}/g, function(_,k){ return map[k] != null ? map[k] : ""; }); }
+
+function applyLang(l){
+  lang = l; T = I18N[l] || I18N.ar;
+  try { localStorage.setItem("ss_lang", l); } catch(e){}
+  var html = document.documentElement;
+  html.lang = l; html.dir = T.dir;
+  document.getElementById("tagline").textContent = t("tagline");
+  document.getElementById("label-url").textContent = t("labelUrl");
+  document.getElementById("url").placeholder = t("placeholder");
+  document.getElementById("go").textContent = t("go");
+  document.getElementById("foot").textContent = t("foot");
+  Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function(b){
+    b.classList.toggle("on", b.getAttribute("data-lang") === l);
+  });
+}
+
+/* ---------------- helpers ---------------- */
+function $(id){ return document.getElementById(id); }
+
+function setStatus(kind, text, spinning){
+  var el = $("status");
+  if (!text) { el.className = "status hidden"; el.innerHTML = ""; return; }
+  el.className = "status " + (kind || "");
+  el.innerHTML = "";
+  if (spinning) { var s = document.createElement("div"); s.className = "spinner"; el.appendChild(s); }
+  var span = document.createElement("div"); span.textContent = text; el.appendChild(span);
+}
+
+function fmtBytes(n){
+  if (!n || n < 0) return "";
+  var u = ["B","KB","MB","GB"], i = 0;
+  while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return (n >= 100 ? Math.round(n) : Math.round(n * 10) / 10) + " " + u[i];
+}
+function fmtDur(s){
+  if (!s || s < 0) return "";
+  s = Math.round(s);
+  var m = Math.floor(s / 60), r = s % 60;
+  return m + ":" + (r < 10 ? "0" : "") + r;
+}
+function safeName(s, fallback){
+  s = (s || "").replace(/[\u0000-\u001f<>:"/\\|?*#]+/g, " ").replace(/\s+/g, " ").trim();
+  if (!s) s = fallback || "video";
+  if (s.length > 60) s = s.slice(0, 60).trim();
+  return s;
+}
+
+/* ---------------- platform detection ---------------- */
+function detect(raw){
+  var u = (raw || "").trim();
+  if (!u) return null;
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u.replace(/^\/+/, "");
+  var lower = u.toLowerCase();
+  if (/tiktok\.com|douyin\.com/.test(lower)) return { platform: "tiktok", url: u };
+  if (/instagram\.com|instagr\.am/.test(lower)) return { platform: "instagram", url: u };
+  if (/facebook\.com|fb\.watch|fb\.me/.test(lower)) return { platform: "facebook", url: u };
+  return { platform: "unknown", url: u };
+}
+
+function markPlatform(p){
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){
+    c.classList.toggle("hit", c.getAttribute("data-p") === p);
+  });
+}
+
+/* ---------------- extraction ---------------- */
+var TIKWM = "https://www.tikwm.com/api/?hd=1&url=";
+var IRENG = "https://apiku.irengcloud.com/api/v1/";
+
+function abs(u){
+  if (!u) return "";
+  if (/^https?:\/\//i.test(u)) return u;
+  if (u.charAt(0) === "/") return "https://www.tikwm.com" + u;
+  return "https://www.tikwm.com/" + u;
+}
+
+function timeout(ms){
+  var c = new AbortController();
+  var id = setTimeout(function(){ c.abort(); }, ms);
+  return { signal: c.signal, clear: function(){ clearTimeout(id); } };
+}
+
+async function getJSON(url, ms){
+  var to = timeout(ms || 25000);
+  try {
+    var res = await fetch(url, { signal: to.signal, headers: { "Accept": "application/json" } });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } finally { to.clear(); }
+}
+
+async function fromTikTok(url){
+  var j = null, lastErr = null;
+  try {
+    j = await getJSON(TIKWM + encodeURIComponent(url));
+    if (j && j.code === 0 && j.data) return mapTikTok(j.data);
+    lastErr = (j && j.msg) || "tikwm";
+  } catch (e) { lastErr = e; }
+
+  /* fallback: second free extractor */
+  try {
+    var j2 = await getJSON(IRENG + "tiktok?url=" + encodeURIComponent(url));
+    if (j2 && j2.success) {
+      var opts = [];
+      if (j2.videoUrl) opts.push({ label: t("clean"), sub: "", url: j2.videoUrl, kind: "video", mime: "video/mp4" });
+      if (opts.length) {
+        return { platform: "tiktok", title: "", author: "", duration: 0, thumb: "", options: opts };
+      }
+    }
+  } catch (e) { /* ignore */ }
+
+  throw new Error("extract:" + lastErr);
+}
+
+function mapTikTok(d){
+  var opts = [];
+  if (d.hdplay) opts.push({ label: "HD", sub: fmtBytes(d.hd_size), url: abs(d.hdplay), kind: "video", mime: "video/mp4" });
+  if (d.play) opts.push({ label: t("clean"), sub: fmtBytes(d.size), url: abs(d.play), kind: "video", mime: "video/mp4" });
+  if (d.wmplay) opts.push({ label: t("watermark"), sub: fmtBytes(d.wm_size), url: abs(d.wmplay), kind: "video", mime: "video/mp4" });
+  var images = d.images || (d.image_post_info && d.image_post_info.images) || null;
+  if ((!opts.length) && images && images.length) {
+    images.forEach(function(img, i){
+      var u = img.url || img.imageURL || img.display_image || img;
+      if (typeof u === "string" && u) {
+        opts.push({ label: t("img") + " " + (i + 1), sub: "", url: abs(u), kind: "image", mime: "image/jpeg" });
+      }
+    });
+  }
+  if (!opts.length) throw new Error("extract:empty");
+  return {
+    platform: "tiktok",
+    title: d.title || "",
+    author: (d.author && d.author.unique_id) ? "@" + d.author.unique_id : "",
+    duration: d.duration || 0,
+    thumb: abs(d.origin_cover || d.cover || ""),
+    options: opts
+  };
+}
+
+async function fromInstagram(url){
+  var j = await getJSON(IRENG + "instagram?url=" + encodeURIComponent(url));
+  if (!j || !j.success || !j.media || !j.media.length) throw new Error("extract:" + ((j && j.error) || "empty"));
+  var opts = [], thumb = "";
+  j.media.forEach(function(m, i){
+    if (m.type === "video" && m.url) {
+      opts.push({ label: (j.count > 1 ? t("clip") + " " + (i + 1) : "HD"), sub: "", url: m.url, kind: "video", mime: "video/mp4", probe: true });
+    } else if (m.url) {
+      opts.push({ label: t("img") + (j.count > 1 ? " " + (i + 1) : ""), sub: "", url: m.url, kind: "image", mime: "image/jpeg" });
+    }
+    if (!thumb && m.thumbnail) thumb = m.thumbnail;
+  });
+  if (!opts.length) throw new Error("extract:empty");
+  return { platform: "instagram", title: "", author: "", duration: 0, thumb: thumb, options: opts };
+}
+
+async function fromFacebook(url){
+  var j = await getJSON(IRENG + "fbdl?url=" + encodeURIComponent(url));
+  if (!j || !j.success) throw new Error("extract:" + ((j && j.error) || "empty"));
+  var opts = [], seen = {};
+  function push(label, u){
+    if (!u || seen[u]) return;
+    seen[u] = 1;
+    opts.push({ label: label, sub: "", url: u, kind: "video", mime: "video/mp4", probe: true });
+  }
+  push("HD", j.hd);
+  push("SD", j.sd);
+  if (!opts.length) push("HD", j.video_url);
+  if (!opts.length) throw new Error("extract:empty");
+  var title = (j.title || "").replace(/&#x([0-9a-f]+);/gi, function(_, h){ return String.fromCodePoint(parseInt(h, 16)); })
+                               .replace(/&#(\d+);/g, function(_, d){ return String.fromCodePoint(+d); })
+                               .replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#xb7;/g, "·");
+  return { platform: "facebook", title: title, author: "", duration: 0, thumb: j.thumbnail || "", options: opts };
+}
+
+
+/* ---------------- state ---------------- */
+var lastBlob = null;
+
+function extFor(opt){
+  return opt.kind === "image" ? "jpg" : "mp4";
+}
+
+/* best quality available: HD first, then the clean file, then anything */
+function pickBest(r){
+  var vids = r.options.filter(function(o){ return o.kind === "video"; });
+  return (vids.length ? vids : r.options)[0];
+}
+
+function clearAfter(){
+  lastBlob = null;
+  $("after").classList.add("hidden");
+  $("after").innerHTML = "";
+}
+
+function showAfter(){
+  var after = $("after");
+  after.classList.remove("hidden");
+  after.innerHTML = "";
+
+  var share = document.createElement("button");
+  share.type = "button"; share.className = "hi"; share.textContent = t("share");
+  share.onclick = async function(){
+    if (!lastBlob) return;
+    try {
+      var f = new File([lastBlob.blob], lastBlob.name, { type: lastBlob.mime });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], title: lastBlob.name });
+      } else {
+        setStatus("", t("shareNo"), false);
+      }
+    } catch (e) { /* user cancelled */ }
+  };
+  after.appendChild(share);
+
+  var again = document.createElement("button");
+  again.type = "button"; again.textContent = t("again");
+  again.onclick = function(){
+    $("url").value = "";
+    $("progress").classList.add("hidden");
+    setStatus("", "");
+    markPlatform(null);
+    clearAfter();
+    $("url").focus();
+  };
+  after.appendChild(again);
+}
+
+function showDirect(url){
+  var after = $("after");
+  after.classList.remove("hidden");
+  after.innerHTML = "";
+  var a = document.createElement("button");
+  a.type = "button"; a.className = "hi"; a.textContent = t("openDirect");
+  a.onclick = function(){ window.open(url, "_blank", "noopener"); };
+  after.appendChild(a);
+}
+
+function saveBlob(blob, name){
+  var u = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = u; a.download = name; a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); }, 90000);
+}
+
+/* ---------------- download ---------------- */
+async function grab(r, opt){
+  var prog = $("progress"), bar = $("bar"), ptxt = $("ptext");
+  var name = safeName(r.title, r.platform + "-video") + "." + extFor(opt);
+  var label = (opt.label ? opt.label + " · " : "") + (opt.sub || "");
+
+  prog.classList.remove("hidden");
+  bar.style.width = "0%";
+  ptxt.textContent = t("downloading");
+  setStatus("", label ? label + " · " + t("downloading") : t("downloading"), true);
+
+  try {
+    var res = await fetch(opt.url, { mode: "cors" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var total = parseInt(res.headers.get("content-length") || "0", 10);
+
+    if (total && total > 260 * 1024 * 1024) {
+      prog.classList.add("hidden");
+      setStatus("ok", fmt(t("bigFile"), { s: fmtBytes(total) }), false);
+      window.open(opt.url, "_blank", "noopener");
+      return;
+    }
+
+    var blob;
+    if (res.body && total && total > 1024 * 1024 && typeof res.body.getReader === "function") {
+      var reader = res.body.getReader();
+      var chunks = [], got = 0;
+      while (true) {
+        var step = await reader.read();
+        if (step.done) break;
+        chunks.push(step.value);
+        got += step.value.length;
+        var pct = Math.min(99, Math.round((got / total) * 100));
+        bar.style.width = pct + "%";
+        ptxt.textContent = pct + "% · " + fmtBytes(got) + " / " + fmtBytes(total);
+      }
+      blob = new Blob(chunks, { type: opt.mime || "video/mp4" });
+    } else {
+      blob = await res.blob();
+    }
+
+    bar.style.width = "100%";
+    ptxt.textContent = "100%";
+    lastBlob = { blob: blob, name: name, mime: opt.mime || "video/mp4" };
+    saveBlob(blob, name);
+    setStatus("ok", t("done"), false);
+    showAfter();
+  } catch (e) {
+    prog.classList.add("hidden");
+    setStatus("err", t("notFound"), false);
+    showDirect(opt.url);
+  }
+}
+
+/* ---------------- main flow: paste, detect, download ---------------- */
+async function run(){
+  var d = detect($("url").value);
+  if (!d) { setStatus("err", t("emptyUrl"), false); return; }
+  if (d.platform === "unknown") { setStatus("err", t("badUrl"), false); markPlatform(null); return; }
+
+  markPlatform(d.platform);
+  clearAfter();
+  $("progress").classList.add("hidden");
+  $("go").disabled = true;
+  setStatus("", t("analyzing"), true);
+
+  try {
+    var r;
+    if (d.platform === "tiktok") r = await fromTikTok(d.url);
+    else if (d.platform === "instagram") r = await fromInstagram(d.url);
+    else r = await fromFacebook(d.url);
+    await grab(r, pickBest(r));
+  } catch (e) {
+    var msg = String(e && e.message || "");
+    var text = t("notFound");
+    if (/429|rate|limit/i.test(msg)) text = t("rate");
+    else if (/Failed to fetch|NetworkError|abort/i.test(msg)) text = t("netErr");
+    setStatus("err", text, false);
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+/* ---------------- wiring ---------------- */
+$("go").addEventListener("click", run);
+$("url").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); run(); } });
+$("url").addEventListener("input", function(){
+  var d = detect($("url").value);
+  markPlatform(d && d.platform !== "unknown" ? d.platform : null);
+});
+$("paste").addEventListener("click", async function(){
+  try {
+    var txt = await navigator.clipboard.readText();
+    if (txt) { $("url").value = txt.trim(); $("url").dispatchEvent(new Event("input")); run(); }
+  } catch (e) {
+    $("url").focus();
+  }
+});
+Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function(b){
+  b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
+});
+
+applyLang(lang);
+})();
+</script>
+</body>
+</html>
